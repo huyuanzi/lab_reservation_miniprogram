@@ -1,0 +1,95 @@
+<view class="my-booking-container">
+  <view class="page-header">
+    <text class="page-title">我的预约</text>
+  </view>
+
+  <!-- 标签切换 -->
+  <view class="tab-bar">
+    <view class="tab-item {{activeTab === 'all' ? 'active' : ''}}" bindtap="onSwitchTab" data-tab="all">
+      <text>全部</text>
+      <view wx:if="{{activeTab === 'all'}}" class="tab-line"></view>
+    </view>
+    <view class="tab-item {{activeTab === 'upcoming' ? 'active' : ''}}" bindtap="onSwitchTab" data-tab="upcoming">
+      <text>进行中</text>
+      <view wx:if="{{activeTab === 'upcoming'}}" class="tab-line"></view>
+    </view>
+    <view class="tab-item {{activeTab === 'history' ? 'active' : ''}}" bindtap="onSwitchTab" data-tab="history">
+      <text>历史记录</text>
+      <view wx:if="{{activeTab === 'history'}}" class="tab-line"></view>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-state">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <view wx:elif="{{bookingList.length === 0}}" class="empty-state">
+    <text class="empty-icon">📅</text>
+    <text class="empty-text">暂无预约记录</text>
+    <text class="empty-action" bindtap="goToBook">去预约实验室</text>
+  </view>
+
+  <scroll-view 
+    wx:else
+    class="booking-scroll" 
+    scroll-y
+    refresher-enabled="{{true}}"
+    refresher-triggered="{{refreshing}}"
+    bindrefresherrefresh="onRefresh"
+  >
+    <view class="booking-list">
+      <view class="booking-card" wx:for="{{bookingList}}" wx:key="id">
+        <view class="status-tag {{item.statusClass}}">{{item.statusText}}</view>
+
+        <view class="lab-info">
+          <text class="lab-name">{{item.labName}}</text>
+          <view class="info-row">
+            <text class="info-label">开始时间：</text>
+            <text class="info-value">{{item.startTimeStr}}</text>
+          </view>
+          <view class="info-row">
+            <text class="info-label">结束时间：</text>
+            <text class="info-value">{{item.endTimeStr}}</text>
+          </view>
+          <view class="info-row" wx:if="{{item.deviceNames && item.deviceNames.length > 0}}">
+            <text class="info-label">使用设备：</text>
+            <text class="info-value">{{item.deviceNames.join('、')}}</text>
+          </view>
+          <!-- 显示驳回原因（已拒绝或有备注的异常状态） -->
+          <view class="info-row remark-row" wx:if="{{item.status === 2 || (item.status === 4 && item.remark)}}">
+            <text class="info-label">审核备注：</text>
+            <text class="info-value remark-value">{{item.remark || '违反预约规则'}}</text>
+          </view>
+        </view>
+
+        <view class="action-bar">
+          <!-- 只有待审核/审核中状态可取消 -->
+          <button 
+            wx:if="{{item.status === 0 || item.status === 4}}" 
+            class="action-btn cancel"
+            bindtap="onCancelBooking"
+            data-id="{{item.id}}"
+          >取消预约</button>
+          <!-- 已通过但未扫码确认：提示扫码 -->
+          <view wx:if="{{item.status === 1 && !item.confirmTime}}" class="scan-tip" bindtap="goToScan">
+            <text class="scan-tip-icon">📱</text>
+            <text class="scan-tip-text">请到场后扫码确认（点击前往）</text>
+          </view>
+          <!-- 已完成可评价（status=1且有confirmTime且未评价） -->
+          <button 
+            wx:if="{{item.status === 1 && item.confirmTime && !item.hasReviewed}}" 
+            class="action-btn review"
+            bindtap="onReview"
+            data-id="{{item.id}}"
+            data-lab-id="{{item.labId}}"
+          >去评价</button>
+          <!-- 已评价标记 -->
+          <text wx:if="{{item.hasReviewed}}" class="reviewed-tag">已评价</text>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{bookingList.length > 0}}" class="list-footer"><text>没有更多了</text></view>
+  </scroll-view>
+</view>
+

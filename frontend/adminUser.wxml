@@ -1,0 +1,51 @@
+<scroll-view class="container" scroll-y refresher-enabled bindrefresherrefresh="onRefresh" refresher-triggered="{{refreshing}}">
+  <!-- 顶部栏 -->
+  <view class="top-bar">
+    <text class="top-title">👥 用户管理</text>
+    <text class="top-count">共 {{userList.length}} 人</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-wrap" wx:if="{{loading && userList.length === 0}}">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 用户列表 -->
+  <view class="list-wrap">
+    <view class="user-card" wx:for="{{userList}}" wx:key="id">
+      <view class="user-main">
+        <view class="user-avatar">{{item.username[0]}}</view>
+        <view class="user-info">
+          <view class="user-name-row">
+            <text class="user-name">{{item.username}}</text>
+            <text class="role-tag role-{{item.role}}">{{roleTexts[item.role]}}</text>
+            <text class="status-tag status-{{item.status}}" wx:if="{{item.status === 0}}">已禁用</text>
+          </view>
+          <text class="user-id">ID: {{item.id}}</text>
+        </view>
+      </view>
+      <view class="user-actions">
+        <view 
+          class="action-btn {{item.status === 1 ? 'btn-danger' : 'btn-success'}}"
+          data-id="{{item.id}}"
+          data-status="{{item.status}}"
+          data-name="{{item.username}}"
+          bindtap="onToggleStatus"
+        >{{item.status === 1 ? '禁用' : '启用'}}</view>
+        <view 
+          class="action-btn btn-primary"
+          data-id="{{item.id}}"
+          data-role="{{item.role}}"
+          data-name="{{item.username}}"
+          bindtap="onSetRole"
+        >设置角色</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-wrap" wx:if="{{!loading && userList.length === 0}}">
+    <text class="empty-icon">👥</text>
+    <text class="empty-text">暂无用户数据</text>
+  </view>
+</scroll-view>

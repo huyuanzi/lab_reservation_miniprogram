@@ -1,0 +1,124 @@
+<scroll-view class="container" scroll-y refresher-enabled bindrefresherrefresh="onRefresh" refresher-triggered="{{refreshing}}">
+  <!-- 顶部标题 -->
+  <view class="top-bar">
+    <text class="top-title">📋 预约审核</text>
+  </view>
+
+  <!-- 筛选 Tab -->
+  <view class="filter-bar">
+    <view
+      class="filter-item {{filter === 'pending' ? 'active' : ''}}"
+      data-filter="pending"
+      bindtap="onFilterChange"
+    >待审核</view>
+    <view
+      class="filter-item {{filter === 'all' ? 'active' : ''}}"
+      data-filter="all"
+      bindtap="onFilterChange"
+    >全部</view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-wrap" wx:if="{{loading && list.length === 0}}">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 预约列表 -->
+  <view class="list-wrap" wx:if="{{list.length > 0}}">
+    <view class="res-card" wx:for="{{list}}" wx:key="id">
+      <view class="card-header">
+        <view class="res-id">预约 #{{item.id}}</view>
+        <view class="status-tag {{item.statusClass}}">{{item.statusText}}</view>
+      </view>
+      <view class="card-body">
+        <view class="info-row">
+          <text class="info-label">用户ID</text>
+          <text class="info-val">{{item.userId}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">实验室ID</text>
+          <text class="info-val">{{item.labId}}</text>
+        </view>
+        <view class="info-row" wx:if="{{item.deviceId}}">
+          <text class="info-label">设备ID</text>
+          <text class="info-val">{{item.deviceId}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">开始时间</text>
+          <text class="info-val">{{item.startTimeStr}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">结束时间</text>
+          <text class="info-val">{{item.endTimeStr}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">申请时间</text>
+          <text class="info-val">{{item.createTime}}</text>
+        </view>
+      </view>
+      <!-- 仅待审核状态显示审核按钮 -->
+      <view class="card-footer" wx:if="{{item.status === 0}}">
+        <button
+          class="audit-btn"
+          data-item="{{item}}"
+          bindtap="onOpenAudit"
+        >审核此预约</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-wrap" wx:if="{{!loading && list.length === 0}}">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">{{filter === 'pending' ? '暂无待审核预约' : '暂无预约记录'}}</text>
+  </view>
+</scroll-view>
+
+<!-- 审核弹窗 -->
+<view class="modal-mask" wx:if="{{showAuditModal}}" bindtap="onCloseAudit">
+  <view class="modal-box" catchtap="prevent">
+    <view class="modal-title">审核预约 #{{auditItem.id}}</view>
+
+    <view class="audit-info">
+      <text class="audit-info-text">用户ID：{{auditItem.userId}}  实验室ID：{{auditItem.labId}}</text>
+      <text class="audit-info-text">{{auditItem.startTimeStr}} → {{auditItem.endTimeStr}}</text>
+    </view>
+
+    <!-- 通过/拒绝选择 -->
+    <view class="status-select">
+      <view
+        class="status-opt {{auditStatus === 1 ? 'opt-pass active' : 'opt-pass'}}"
+        data-status="1"
+        bindtap="onSelectStatus"
+      >✅ 通过</view>
+      <view
+        class="status-opt {{auditStatus === 2 ? 'opt-reject active' : 'opt-reject'}}"
+        data-status="2"
+        bindtap="onSelectStatus"
+      >❌ 拒绝</view>
+    </view>
+
+    <!-- 备注 -->
+    <view class="remark-group">
+      <text class="remark-label">备注（可选）</text>
+      <textarea
+        class="remark-input"
+        placeholder="填写审核意见..."
+        bindinput="onRemarkInput"
+        value="{{remark}}"
+        maxlength="200"
+      />
+    </view>
+
+    <view class="modal-btns">
+      <button class="modal-btn-cancel" bindtap="onCloseAudit">取消</button>
+      <button
+        class="modal-btn-confirm {{auditStatus === 2 ? 'btn-reject' : ''}}"
+        bindtap="onSubmitAudit"
+        disabled="{{submitting}}"
+      >
+        {{submitting ? '提交中...' : (auditStatus === 1 ? '确认通过' : '确认拒绝')}}
+      </button>
+    </view>
+  </view>
+</view>

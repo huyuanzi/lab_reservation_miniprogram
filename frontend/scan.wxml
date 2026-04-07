@@ -1,0 +1,44 @@
+<view class="scan-container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">扫码签到</text>
+    <text class="page-subtitle">扫描实验室二维码确认到达</text>
+  </view>
+
+  <!-- 扫码区域 -->
+  <view class="scan-section">
+    <view class="scan-box" bindtap="onScanCode">
+      <view class="scan-icon">📷</view>
+      <text class="scan-text">点击扫码</text>
+    </view>
+  </view>
+
+  <!-- 扫码结果 -->
+  <view wx:if="{{labId}}" class="result-section">
+    <view class="result-card">
+      <text class="result-label">扫码结果</text>
+      
+      <!-- 解析后的信息 -->
+      <view class="parsed-info">
+        <view class="info-row">
+          <text class="info-label">实验室：</text>
+          <text class="info-value">{{labName}}</text>
+        </view>
+        <view class="info-row">
+          <text class="info-label">二维码内容：</text>
+          <text class="info-value">{{scanResult}}</text>
+        </view>
+      </view>
+
+      <!-- 确认按钮 -->
+      <button class="confirm-btn" bindtap="onConfirm" loading="{{confirming}}">
+        {{confirming ? '确认中...' : '确认签到'}}
+      </button>
+    </view>
+  </view>
+
+  <!-- 提示信息 -->
+  <view class="tip-section">
+    <text class="tip-text">请到达实验室后，扫描实验室门口的二维码完成签到</text>
+  </view>
+</view>

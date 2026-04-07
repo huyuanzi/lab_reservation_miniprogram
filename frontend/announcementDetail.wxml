@@ -1,0 +1,29 @@
+<view class="container" wx:if="{{!loading && detail}}">
+  <!-- 标题区域 -->
+  <view class="header-section">
+    <view class="tag-row">
+      <view class="tag">公告</view>
+    </view>
+    <text class="title">{{detail.title}}</text>
+    <view class="meta-row">
+      <text class="meta-item">📅 发布时间：{{detail.publishTime}}</text>
+    </view>
+  </view>
+
+  <!-- 内容区域 -->
+  <view class="content-section">
+    <view class="content-label">公告内容</view>
+    <text class="content-text">{{detail.content}}</text>
+  </view>
+</view>
+
+<!-- 加载中 -->
+<view class="loading-wrap" wx:if="{{loading}}">
+  <text class="loading-text">加载中...</text>
+</view>
+
+<!-- 加载失败 -->
+<view class="empty-wrap" wx:if="{{!loading && !detail}}">
+  <text class="empty-icon">📭</text>
+  <text class="empty-text">公告不存在或已删除</text>
+</view>

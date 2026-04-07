@@ -1,0 +1,79 @@
+<view class="book-container">
+  <!-- 实验室信息 -->
+  <view class="lab-info-card">
+    <text class="lab-name">{{labName}}</text>
+    <text class="lab-tip">请选择预约时间</text>
+  </view>
+
+  <!-- 日期选择 -->
+  <view class="section">
+    <view class="section-title">选择日期</view>
+    <scroll-view class="date-scroll" scroll-x>
+      <view class="date-list">
+        <view 
+          class="date-item {{selectedDate === item.date ? 'active' : ''}}"
+          wx:for="{{dateList}}"
+          wx:key="date"
+          bindtap="onSelectDate"
+          data-item="{{item}}"
+        >
+          <text class="date-week">{{item.week}}</text>
+          <text class="date-day">{{item.day}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 时间选择 -->
+  <view class="section">
+    <view class="section-title">选择开始时间</view>
+    <picker mode="selector" range="{{timeList}}" range-key="label" bindchange="onSelectStartTime">
+      <view class="picker-row">
+        <text class="picker-value">{{selectedStartTime || '请选择开始时间'}}</text>
+        <text class="picker-arrow">›</text>
+      </view>
+    </picker>
+    <view class="section-title" style="margin-top:24rpx">选择结束时间</view>
+    <picker mode="selector" range="{{timeList}}" range-key="label" bindchange="onSelectEndTime">
+      <view class="picker-row">
+        <text class="picker-value">{{selectedEndTime || '请选择结束时间'}}</text>
+        <text class="picker-arrow">›</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 设备选择（可选，支持多选） -->
+  <view class="section" wx:if="{{deviceList.length > 0}}">
+    <view class="section-title">选择设备（可选，可多选）</view>
+    <view class="device-list">
+      <view 
+        class="device-item {{item.selected ? 'active' : ''}}"
+        wx:for="{{deviceList}}"
+        wx:key="id"
+        bindtap="onSelectDevice"
+        data-id="{{item.id}}"
+      >
+        <text class="device-name">{{item.name}}</text>
+        <text class="device-status">正常</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 实验室已关闭提示 -->
+  <view class="closed-tip" wx:if="{{labStatus === 0}}">
+    <text class="tip-icon">⚠️</text>
+    <text class="tip-text">该实验室已关闭，暂时无法预约</text>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="bottom-bar">
+    <button 
+      class="submit-btn {{(!selectedDate || !selectedStartTime || !selectedEndTime || labStatus === 0) ? 'disabled' : ''}}"
+      bindtap="onSubmit"
+      disabled="{{submitting || labStatus === 0}}"
+    >
+      {{submitting ? '提交中...' : (labStatus === 0 ? '实验室已关闭' : '确认预约')}}
+    </button>
+  </view>
+</view>
+

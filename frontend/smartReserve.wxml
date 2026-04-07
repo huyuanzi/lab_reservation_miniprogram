@@ -1,0 +1,140 @@
+<view class="container">
+  <!-- 顶部Banner -->
+  <view class="banner">
+    <text class="banner-icon">🤖</text>
+    <text class="banner-title">智能化预约</text>
+    <text class="banner-sub">AI 驱动的智能预约助手</text>
+    <view class="dev-tag">开发中</view>
+  </view>
+
+  <!-- Tab切换 -->
+  <view class="tab-bar">
+    <view
+      class="tab-item {{activeTab === 0 ? 'active' : ''}}"
+      data-index="0"
+      bindtap="onTabChange"
+    >智能推荐</view>
+    <view
+      class="tab-item {{activeTab === 1 ? 'active' : ''}}"
+      data-index="1"
+      bindtap="onTabChange"
+    >冲突检测</view>
+    <view
+      class="tab-item {{activeTab === 2 ? 'active' : ''}}"
+      data-index="2"
+      bindtap="onTabChange"
+    >预约提醒</view>
+    <view
+      class="tab-item {{activeTab === 3 ? 'active' : ''}}"
+      data-index="3"
+      bindtap="onTabChange"
+    >审核规则</view>
+  </view>
+
+  <!-- 智能推荐 -->
+  <view class="tab-content" wx:if="{{activeTab === 0}}">
+    <view class="feature-card">
+      <view class="feature-header">
+        <text class="feature-icon">💡</text>
+        <text class="feature-title">智能推荐</text>
+      </view>
+      <text class="feature-desc">基于您的历史预约记录、设备使用率、时间段，为您推荐最合适的实验室和时间段。</text>
+      <view class="form-row">
+        <text class="form-label">选择日期</text>
+        <picker mode="date" bindchange="onDateChange" value="{{selectedDate}}">
+          <view class="picker-val">{{selectedDate || '请选择日期'}}</view>
+        </picker>
+      </view>
+      <button class="btn-feature" bindtap="onLoadRecommendations">
+        获取智能推荐
+      </button>
+      <!-- 推荐结果占位 -->
+      <view class="result-placeholder" wx:if="{{recommendations.length === 0}}">
+        <text class="placeholder-text">暂无推荐数据，功能开发中...</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 冲突检测 -->
+  <view class="tab-content" wx:if="{{activeTab === 1}}">
+    <view class="feature-card">
+      <view class="feature-header">
+        <text class="feature-icon">🔍</text>
+        <text class="feature-title">冲突检测</text>
+      </view>
+      <text class="feature-desc">检测您的预约时间段与已有预约及设备占用的冲突情况。</text>
+      <view class="form-row">
+        <text class="form-label">设备ID（可选）</text>
+        <input class="form-input" placeholder="输入设备ID" bindinput="onConflictDeviceInput" value="{{conflictDeviceId}}" type="number" />
+      </view>
+      <view class="form-row">
+        <text class="form-label">开始时间</text>
+        <input class="form-input" placeholder="如：2024-01-01T09:00:00" bindinput="onConflictStartInput" value="{{conflictStartTime}}" />
+      </view>
+      <view class="form-row">
+        <text class="form-label">结束时间</text>
+        <input class="form-input" placeholder="如：2024-01-01T11:00:00" bindinput="onConflictEndInput" value="{{conflictEndTime}}" />
+      </view>
+      <button class="btn-feature" bindtap="onCheckConflict">开始检测</button>
+      <!-- 检测结果占位 -->
+      <view class="result-placeholder" wx:if="{{!conflictResult}}">
+        <text class="placeholder-text">检测结果将显示在这里，功能开发中...</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 预约提醒 -->
+  <view class="tab-content" wx:if="{{activeTab === 2}}">
+    <view class="feature-card">
+      <view class="feature-header">
+        <text class="feature-icon">🔔</text>
+        <text class="feature-title">预约提醒</text>
+      </view>
+      <text class="feature-desc">预约时段临近时（提前1小时）系统将通过站内信提醒您；设备故障时也会及时通知。</text>
+      <button class="btn-feature" bindtap="onLoadReminders">刷新提醒</button>
+      <view class="result-placeholder" wx:if="{{reminders.length === 0}}">
+        <text class="placeholder-text">暂无提醒，功能开发中...</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 审核规则 -->
+  <view class="tab-content" wx:if="{{activeTab === 3}}">
+    <view class="feature-card">
+      <view class="feature-header">
+        <text class="feature-icon">⚙️</text>
+        <text class="feature-title">智能审核规则</text>
+      </view>
+      <text class="feature-desc">系统根据管理员配置的审核规则自动审核预约申请，仅将异常申请推送给管理员人工审核。</text>
+      <button class="btn-feature" bindtap="onLoadAuditRules">查看审核规则</button>
+      <view class="rules-placeholder" wx:if="{{!auditRules}}">
+        <view class="rule-item">
+          <text class="rule-label">单次预约最长时长</text>
+          <text class="rule-val">-- 小时（待配置）</text>
+        </view>
+        <view class="rule-item">
+          <text class="rule-label">每日预约最长累计时长</text>
+          <text class="rule-val">-- 小时（待配置）</text>
+        </view>
+        <view class="rule-item">
+          <text class="rule-label">每周最多预约次数</text>
+          <text class="rule-val">-- 次（待配置）</text>
+        </view>
+      </view>
+      <view class="rules-placeholder" wx:if="{{auditRules}}">
+        <view class="rule-item">
+          <text class="rule-label">单次预约最长时长</text>
+          <text class="rule-val">{{auditRules.maxDurationPerReservation}} 小时</text>
+        </view>
+        <view class="rule-item">
+          <text class="rule-label">每日预约最长累计时长</text>
+          <text class="rule-val">{{auditRules.maxDurationPerDay}} 小时</text>
+        </view>
+        <view class="rule-item">
+          <text class="rule-label">每周最多预约次数</text>
+          <text class="rule-val">{{auditRules.maxReservationsPerWeek}} 次</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

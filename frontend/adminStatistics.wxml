@@ -1,0 +1,65 @@
+<view class="container">
+  <!-- 顶部标题 -->
+  <view class="header">
+    <text class="header-title">📊 数据统计</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-wrap" wx:if="{{loading}}">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 统计内容 -->
+  <view class="content" wx:if="{{!loading}}">
+    <!-- 概览卡片 -->
+    <view class="section">
+      <text class="section-title">概览数据</text>
+      <view class="overview-grid">
+        <view class="overview-card">
+          <text class="overview-num">{{overview.totalLabs}}</text>
+          <text class="overview-label">实验室</text>
+        </view>
+        <view class="overview-card">
+          <text class="overview-num">{{overview.totalUsers}}</text>
+          <text class="overview-label">用户数</text>
+        </view>
+        <view class="overview-card">
+          <text class="overview-num">{{overview.totalReservations}}</text>
+          <text class="overview-label">预约总数</text>
+        </view>
+        <view class="overview-card highlight">
+          <text class="overview-num">{{overview.todayReservations}}</text>
+          <text class="overview-label">今日预约</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 预约状态分布 -->
+    <view class="section">
+      <text class="section-title">预约状态分布</text>
+      <view class="status-grid">
+        <view class="status-card pending">
+          <text class="status-num">{{statusCount.pending}}</text>
+          <text class="status-label">待审核</text>
+        </view>
+        <view class="status-card approved">
+          <text class="status-num">{{statusCount.approved}}</text>
+          <text class="status-label">已通过</text>
+        </view>
+        <view class="status-card rejected">
+          <text class="status-num">{{statusCount.rejected}}</text>
+          <text class="status-label">已拒绝</text>
+        </view>
+        <view class="status-card completed">
+          <text class="status-num">{{statusCount.completed}}</text>
+          <text class="status-label">已完成</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 说明 -->
+    <view class="tips">
+      <text class="tips-text">💡 更详细的数据可视化功能正在开发中...</text>
+    </view>
+  </view>
+</view>

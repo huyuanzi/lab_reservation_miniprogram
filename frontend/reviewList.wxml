@@ -1,0 +1,98 @@
+<view class="review-list-container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">评价列表</text>
+    <text class="page-subtitle" wx:if="{{labName}}">{{labName}}</text>
+  </view>
+
+  <!-- 评分统计 -->
+  <view class="rating-stats" wx:if="{{stats}}">
+    <view class="stats-left">
+      <text class="avg-rating">{{stats.avgRating || 0}}</text>
+      <view class="star-display">
+        <text class="star {{stats.avgRating >= item ? 'active' : ''}}" wx:for="{{[1,2,3,4,5]}}" wx:key="*this">★</text>
+      </view>
+      <text class="total-count">共 {{stats.totalCount || 0}} 条评价</text>
+    </view>
+    <view class="stats-right">
+      <view class="rating-bar" wx:for="{{[5,4,3,2,1]}}" wx:key="*this">
+        <text class="bar-star">{{item}}星</text>
+        <view class="bar-bg">
+          <view class="bar-fill" style="width: {{stats.ratingDist[item] || 0}}%"></view>
+        </view>
+        <text class="bar-count">{{stats.ratingCounts[item] || 0}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 评价列表 -->
+  <scroll-view 
+    class="review-scroll" 
+    scroll-y
+    refresher-enabled="{{true}}"
+    refresher-triggered="{{refreshing}}"
+    bindrefresherrefresh="onRefresh"
+    bindscrolltolower="onLoadMore"
+  >
+    <!-- 加载状态 -->
+    <view wx:if="{{loading && reviewList.length === 0}}" class="loading-state">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">加载中...</text>
+    </view>
+
+    <!-- 空状态 -->
+    <view wx:elif="{{!loading && reviewList.length === 0}}" class="empty-state">
+      <text class="empty-icon">💬</text>
+      <text class="empty-text">暂无评价</text>
+    </view>
+
+    <!-- 评价卡片 -->
+    <view wx:else class="review-list">
+      <view class="review-card" wx:for="{{reviewList}}" wx:key="id">
+        <!-- 用户信息和评分 -->
+        <view class="review-header">
+          <view class="user-info">
+            <image 
+              class="user-avatar" 
+              src="{{item.userAvatar || '/images/default-avatar.png'}}" 
+              mode="aspectFill"
+            />
+            <text class="user-name">{{item.isAnonymous ? '匿名用户' : item.userName}}</text>
+          </view>
+          <view class="review-rating">
+            <text class="star {{item.rating >= star ? 'active' : ''}}" wx:for="{{[1,2,3,4,5]}}" wx:for-item="star" wx:key="*this">★</text>
+          </view>
+        </view>
+
+        <!-- 评价内容 -->
+        <text class="review-content">{{item.content || '用户未填写评价内容'}}</text>
+
+        <!-- 评价标签 -->
+        <view class="review-tags" wx:if="{{item.tags && item.tags.length > 0}}">
+          <text class="tag" wx:for="{{item.tags}}" wx:key="*this">{{item}}</text>
+        </view>
+
+        <!-- 评价时间和回复 -->
+        <view class="review-footer">
+          <text class="review-time">{{item.createTime}}</text>
+        </view>
+
+        <!-- 商家回复 -->
+        <view class="reply-box" wx:if="{{item.reply}}">
+          <text class="reply-label">商家回复：</text>
+          <text class="reply-content">{{item.reply.content}}</text>
+          <text class="reply-time">{{item.reply.createTime}}</text>
+        </view>
+      </view>
+
+      <!-- 加载更多 -->
+      <view wx:if="{{loadMoreLoading}}" class="load-more">
+        <view class="loading-spinner small"></view>
+        <text class="load-more-text">加载更多...</text>
+      </view>
+      <view wx:if="{{noMoreData && reviewList.length > 0}}" class="no-more">
+        <text>没有更多了</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>

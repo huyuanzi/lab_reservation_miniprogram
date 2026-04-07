@@ -1,0 +1,138 @@
+.container {
+  min-height: 100vh;
+  background: #f5f7fa;
+}
+
+.header {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  padding: 40rpx 30rpx;
+}
+
+.header-title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #fff;
+}
+
+.loading-wrap {
+  padding: 100rpx 0;
+  text-align: center;
+}
+
+.loading-text {
+  color: #999;
+}
+
+.content {
+  padding: 20rpx;
+}
+
+.section {
+  margin-bottom: 30rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+/* 概览卡片 */
+.overview-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.overview-card {
+  width: calc(50% - 10rpx);
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  text-align: center;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.05);
+}
+
+.overview-card.highlight {
+  background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+}
+
+.overview-card.highlight .overview-num,
+.overview-card.highlight .overview-label {
+  color: #fff;
+}
+
+.overview-num {
+  display: block;
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.overview-label {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+/* 状态分布 */
+.status-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.status-card {
+  width: calc(50% - 10rpx);
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  text-align: center;
+  box-shadow: 0 2rpx 10rpx rgba(0,0,0,0.05);
+  border-left: 6rpx solid;
+}
+
+.status-card.pending {
+  border-color: #ff9800;
+}
+
+.status-card.approved {
+  border-color: #4caf50;
+}
+
+.status-card.rejected {
+  border-color: #f44336;
+}
+
+.status-card.completed {
+  border-color: #2196f3;
+}
+
+.status-num {
+  display: block;
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.status-label {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+/* 提示 */
+.tips {
+  padding: 30rpx;
+  background: #fff8e1;
+  border-radius: 16rpx;
+  margin-top: 30rpx;
+}
+
+.tips-text {
+  font-size: 26rpx;
+  color: #ff9800;
+}

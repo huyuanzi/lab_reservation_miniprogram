@@ -1,0 +1,125 @@
+page {
+  background: #f5f7fa;
+  height: 100vh;
+}
+
+.container {
+  height: 100vh;
+  padding: 24rpx 32rpx;
+  box-sizing: border-box;
+}
+
+.loading-wrap {
+  text-align: center;
+  padding: 80rpx 0;
+}
+
+.loading-text {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.list-wrap {
+  padding-bottom: 40rpx;
+}
+
+.msg-card {
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 28rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.05);
+}
+
+.msg-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+  gap: 16rpx;
+}
+
+.status-badge {
+  font-size: 22rpx;
+  padding: 4rpx 16rpx;
+  border-radius: 10rpx;
+  flex-shrink: 0;
+}
+
+.status-0 { background: #fff3e0; color: #ff9800; }
+.status-1 { background: #e8f5e9; color: #4caf50; }
+
+.msg-time {
+  flex: 1;
+  font-size: 22rpx;
+  color: #bbb;
+}
+
+.delete-btn {
+  font-size: 24rpx;
+  color: #ff5252;
+  padding: 8rpx 16rpx;
+  border: 1rpx solid #ff5252;
+  border-radius: 8rpx;
+}
+
+.msg-content {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.6;
+  margin-bottom: 12rpx;
+}
+
+.msg-target {
+  margin-bottom: 12rpx;
+}
+
+.target-label {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.reply-section {
+  background: #f0f7ff;
+  border-radius: 10rpx;
+  padding: 16rpx 20rpx;
+  border-left: 4rpx solid #4facfe;
+  margin-top: 12rpx;
+}
+
+.reply-label {
+  font-size: 22rpx;
+  color: #4facfe;
+  font-weight: bold;
+  margin-bottom: 8rpx;
+}
+
+.reply-content {
+  display: block;
+  font-size: 26rpx;
+  color: #444;
+  line-height: 1.5;
+  margin-bottom: 8rpx;
+}
+
+.reply-time {
+  font-size: 20rpx;
+  color: #bbb;
+}
+
+.empty-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 0;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 28rpx;
+  color: #999;
+}

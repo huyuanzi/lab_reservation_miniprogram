@@ -1,0 +1,19 @@
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Private config
+project.private.config.json
+
+# Logs
+*.log
+
+# Node
+node_modules/
+
+# Java
+target/

@@ -1,0 +1,151 @@
+<view class="lab-list-container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">实验室列表</text>
+  </view>
+
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <input 
+      class="search-input" 
+      type="text" 
+      placeholder="搜索实验室名称" 
+      value="{{searchKeyword}}"
+      bindinput="onSearchInput"
+      confirm-type="search"
+      bindconfirm="onSearch"
+    />
+    <view class="search-btn" bindtap="onSearch">
+      <text class="search-icon">🔍</text>
+    </view>
+  </view>
+
+  <!-- 公告栏 -->
+  <view class="announcement-bar" wx:if="{{announcements.length > 0}}">
+    <view class="announcement-icon">📢</view>
+    <view class="announcement-content" bindtap="onAnnouncementTap" data-id="{{announcements[currentAnnouncementIndex].id}}">
+      <text class="announcement-text">{{announcements[currentAnnouncementIndex].title}}</text>
+    </view>
+    <view class="announcement-more" bindtap="onMoreAnnouncement">
+      <text>更多</text>
+      <text class="more-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 智能推荐区域 -->
+  <view class="recommend-section" wx:if="{{!loadingRecommend && recommendations.length > 0}}">
+    <view class="recommend-header">
+      <text class="recommend-title">💡 智能推荐</text>
+      <text class="recommend-subtitle">为您推荐最适合的实验室</text>
+    </view>
+    <view class="recommend-list">
+      <view 
+        class="recommend-card" 
+        wx:for="{{recommendations}}" 
+        wx:key="index"
+        bindtap="onRecommendTap"
+        data-lab-id="{{item.lab.id}}"
+        data-time-slot="{{item.recommendedTimeSlot}}"
+      >
+        <view class="recommend-top">
+          <text class="recommend-lab-name">{{item.lab.name}}</text>
+          <view class="recommend-score">
+            <text class="score-value">{{item.score}}</text>
+            <text class="score-unit">分</text>
+          </view>
+        </view>
+        <view class="recommend-reason">
+          <text class="reason-text">{{item.reason}}</text>
+        </view>
+        <view class="recommend-time">
+          <text class="time-icon">🕐</text>
+          <text class="time-text">推荐时段: {{item.recommendedTimeSlot}}</text>
+        </view>
+        <view class="recommend-arrow">›</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-state">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:elif="{{labList.length === 0 && !loading}}" class="empty-state">
+    <text class="empty-icon">📋</text>
+    <text class="empty-text">暂无实验室数据</text>
+    <text class="empty-subtext" bindtap="refreshList">点击刷新</text>
+  </view>
+
+  <!-- 实验室列表 -->
+  <scroll-view 
+    wx:else
+    class="lab-scroll" 
+    scroll-y 
+    enable-back-to-top
+    bindscrolltolower="onLoadMore"
+    refresher-enabled="{{true}}"
+    refresher-triggered="{{refreshing}}"
+    bindrefresherrefresh="onRefresh"
+  >
+    <view class="lab-list">
+      <view 
+        class="lab-card" 
+        wx:for="{{labList}}" 
+        wx:key="id"
+        bindtap="onLabClick"
+        data-id="{{item.id}}"
+      >
+        <!-- 实验室图片 -->
+        <view class="lab-image-wrap">
+          <image 
+            wx:if="{{item.imageUrl}}"
+            class="lab-image" 
+            src="{{item.imageUrl}}" 
+            mode="aspectFill"
+            lazy-load
+          />
+          <view wx:else class="lab-image-placeholder">
+            <text class="placeholder-text">🏫</text>
+          </view>
+          <view class="lab-status {{(item.status === null || item.status === 1) ? 'open' : 'closed'}}">
+            {{(item.status === null || item.status === 1) ? '开放中' : '已关闭'}}
+          </view>
+        </view>
+
+        <!-- 实验室信息 -->
+        <view class="lab-info">
+          <text class="lab-name">{{item.name}}</text>
+          <text class="lab-location">📍 {{item.location}}</text>
+          <text class="lab-desc">{{item.description}}</text>
+          
+          <!-- 设备数量 -->
+          <view class="lab-stats">
+            <text class="stat-item">
+              <text class="stat-icon">🔬</text>
+              <text class="stat-text">{{item.deviceCount || 0}} 台设备</text>
+            </text>
+            <text class="stat-item">
+              <text class="stat-icon">👥</text>
+              <text class="stat-text">容纳 {{item.capacity || 0}} 人</text>
+            </text>
+          </view>
+        </view>
+
+        <!-- 箭头 -->
+        <text class="arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 加载更多 -->
+    <view wx:if="{{loadMoreLoading}}" class="load-more">
+      <view class="loading-spinner small"></view>
+      <text class="load-more-text">加载更多...</text>
+    </view>
+    <view wx:if="{{noMoreData && labList.length > 0}}" class="no-more">
+      <text>没有更多了</text>
+    </view>
+  </scroll-view>
+</view>

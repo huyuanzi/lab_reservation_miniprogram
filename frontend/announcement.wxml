@@ -1,0 +1,41 @@
+<scroll-view class="container" scroll-y refresher-enabled bindrefresherrefresh="onRefresh" refresher-triggered="{{refreshing}}">
+  <!-- 顶部 Banner -->
+  <view class="banner">
+    <text class="banner-icon">📢</text>
+    <text class="banner-title">系统公告</text>
+    <text class="banner-sub">了解最新实验室资讯</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-wrap" wx:if="{{loading && list.length === 0}}">
+    <view class="loading-dot"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 公告列表 -->
+  <view class="list-wrap" wx:if="{{list.length > 0}}">
+    <view
+      class="announcement-card"
+      wx:for="{{list}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onGoDetail"
+    >
+      <view class="card-left">
+        <view class="card-tag">公告</view>
+        <text class="card-date">{{item.publishTime}}</text>
+      </view>
+      <view class="card-content">
+        <text class="card-title">{{item.title}}</text>
+        <text class="card-preview">{{item.content}}</text>
+      </view>
+      <text class="card-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-wrap" wx:if="{{!loading && list.length === 0}}">
+    <text class="empty-icon">📭</text>
+    <text class="empty-text">暂无公告</text>
+  </view>
+</scroll-view>

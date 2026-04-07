@@ -1,0 +1,156 @@
+<scroll-view class="container" scroll-y refresher-enabled bindrefresherrefresh="onRefresh" refresher-triggered="{{refreshing}}">
+  <!-- 顶部栏 -->
+  <view class="top-bar">
+    <text class="top-title">🏫 实验室管理</text>
+    <view class="add-btn" bindtap="onAdd">+ 新增</view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-wrap" wx:if="{{loading && labList.length === 0}}">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 列表 -->
+  <view class="list-wrap">
+    <view class="lab-card" wx:for="{{labList}}" wx:key="id">
+      <view class="card-main">
+        <view class="lab-header">
+          <text class="lab-name">{{item.name}}</text>
+          <view 
+            class="status-toggle {{(item.status === null || item.status === 1) ? 'active' : 'inactive'}}"
+            data-id="{{item.id}}"
+            data-status="{{item.status == null ? -1 : item.status}}"
+            bindtap="onToggleStatus"
+          >
+            <text class="toggle-text">{{(item.status === null || item.status === 1) ? '开放中' : '已关闭'}}</text>
+            <view class="toggle-dot"></view>
+          </view>
+        </view>
+        <view class="lab-meta">
+          <text class="meta-item" wx:if="{{item.location}}">📍 {{item.location}}</text>
+          <text class="meta-item" wx:if="{{item.capacity}}">👥 容量 {{item.capacity}} 人</text>
+        </view>
+        <text class="lab-desc" wx:if="{{item.description}}">{{item.description}}</text>
+      </view>
+      <view class="card-actions">
+        <view
+          class="action-btn device-btn"
+          data-id="{{item.id}}"
+          data-name="{{item.name}}"
+          bindtap="onViewDevices"
+        >设备</view>
+        <view
+          class="action-btn edit-btn"
+          data-item="{{item}}"
+          bindtap="onEdit"
+        >编辑</view>
+        <view
+          class="action-btn del-btn"
+          data-id="{{item.id}}"
+          data-name="{{item.name}}"
+          bindtap="onDelete"
+        >删除</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-wrap" wx:if="{{!loading && labList.length === 0}}">
+    <text class="empty-icon">🏫</text>
+    <text class="empty-text">暂无实验室，点击右上角新增</text>
+  </view>
+</scroll-view>
+
+<!-- 新增/编辑弹窗 -->
+<view class="modal-mask" wx:if="{{showModal}}" bindtap="onCloseModal">
+  <view class="modal-box" catchtap="prevent">
+    <view class="modal-title">{{isEdit ? '编辑实验室' : '新增实验室'}}</view>
+
+    <view class="modal-form">
+      <view class="field-group">
+        <text class="field-label">名称 *</text>
+        <input class="field-input" placeholder="请输入实验室名称" bindinput="onNameInput" value="{{form.name}}" />
+      </view>
+      <view class="field-group">
+        <text class="field-label">位置</text>
+        <input class="field-input" placeholder="如：A楼301" bindinput="onLocationInput" value="{{form.location}}" />
+      </view>
+      <view class="field-group">
+        <text class="field-label">容量（人）</text>
+        <input class="field-input" placeholder="如：30" type="number" bindinput="onCapacityInput" value="{{form.capacity}}" />
+      </view>
+      <view class="field-group">
+        <text class="field-label">描述</text>
+        <textarea class="field-textarea" placeholder="请输入实验室描述" bindinput="onDescInput" value="{{form.description}}" />
+      </view>
+    </view>
+
+    <view class="modal-btns">
+      <button class="modal-btn-cancel" bindtap="onCloseModal">取消</button>
+      <button class="modal-btn-confirm" bindtap="onSubmit" disabled="{{submitting}}">
+        {{submitting ? '提交中...' : (isEdit ? '保存修改' : '立即创建')}}
+      </button>
+    </view>
+  </view>
+</view>
+
+<!-- 设备管理面板 -->
+<view class="modal-mask" wx:if="{{showDevicePanel}}" bindtap="onCloseDevicePanel">
+  <view class="modal-box device-panel" catchtap="prevent">
+    <!-- 面板标题 -->
+    <view class="device-panel-header">
+      <text class="modal-title" style="margin-bottom:0">{{currentLabName}} · 设备管理</text>
+      <view class="device-add-btn" bindtap="onDeviceAdd">+ 新增</view>
+    </view>
+
+    <!-- 设备列表 -->
+    <view class="device-loading" wx:if="{{deviceLoading}}">
+      <text class="loading-text">加载中...</text>
+    </view>
+    <scroll-view class="device-list" scroll-y wx:elif="{{deviceList.length > 0}}">
+      <view class="device-item" wx:for="{{deviceList}}" wx:key="id">
+        <view class="device-info">
+          <text class="device-name">{{item.name}}</text>
+          <view class="device-status {{item.status === 1 ? 'status-normal' : 'status-disabled'}}">
+            {{item.status === 1 ? '正常' : '停用'}}
+          </view>
+        </view>
+        <view class="device-actions">
+          <view class="device-action-btn device-edit-btn" data-item="{{item}}" bindtap="onDeviceEdit">编辑</view>
+          <view class="device-action-btn device-del-btn" data-id="{{item.id}}" data-name="{{item.name}}" bindtap="onDeviceDelete">删除</view>
+        </view>
+      </view>
+    </scroll-view>
+    <view class="device-empty" wx:elif="{{!deviceLoading}}">
+      <text>暂无设备，点击右上角新增</text>
+    </view>
+
+    <button class="modal-btn-cancel" style="margin-top:24rpx" bindtap="onCloseDevicePanel">关闭</button>
+  </view>
+</view>
+
+<!-- 新增/编辑设备弹窗 -->
+<view class="modal-mask" wx:if="{{showDeviceModal}}" bindtap="onCloseDeviceModal">
+  <view class="modal-box" catchtap="prevent">
+    <view class="modal-title">{{isDeviceEdit ? '编辑设备' : '新增设备'}}</view>
+    <view class="modal-form">
+      <view class="field-group">
+        <text class="field-label">设备名称 *</text>
+        <input class="field-input" placeholder="请输入设备名称" bindinput="onDeviceNameInput" value="{{deviceForm.name}}" />
+      </view>
+      <view class="field-group">
+        <text class="field-label">状态</text>
+        <view class="status-switch-row">
+          <text class="status-switch-label">{{deviceForm.status === 1 ? '正常使用' : '已停用'}}</text>
+          <switch checked="{{deviceForm.status === 1}}" bindchange="onDeviceStatusChange" color="#4facfe" />
+        </view>
+      </view>
+    </view>
+    <view class="modal-btns">
+      <button class="modal-btn-cancel" bindtap="onCloseDeviceModal">取消</button>
+      <button class="modal-btn-confirm" bindtap="onDeviceSubmit" disabled="{{deviceSubmitting}}">
+        {{deviceSubmitting ? '提交中...' : (isDeviceEdit ? '保存修改' : '立即创建')}}
+      </button>
+    </view>
+  </view>
+</view>

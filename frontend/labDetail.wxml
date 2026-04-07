@@ -1,0 +1,124 @@
+<view class="lab-detail-container">
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-state">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 实验室详情内容 -->
+  <block wx:else>
+    <!-- 实验室头部信息 -->
+    <view class="lab-header">
+      <image 
+        wx:if="{{labInfo.imageUrl}}"
+        class="lab-cover" 
+        src="{{labInfo.imageUrl}}" 
+        mode="aspectFill"
+      />
+      <view wx:else class="lab-cover-placeholder">
+        <text class="placeholder-text">🏫</text>
+      </view>
+      <view class="lab-header-info">
+        <view class="lab-title-wrap">
+          <text class="lab-name">{{labInfo.name}}</text>
+          <view class="lab-status-badge {{(labInfo.status === null || labInfo.status === 1) ? 'open' : 'closed'}}">
+            {{(labInfo.status === null || labInfo.status === 1) ? '开放中' : '已关闭'}}
+          </view>
+        </view>
+        <text class="lab-location">📍 {{labInfo.location}}</text>
+      </view>
+    </view>
+
+    <scroll-view class="detail-scroll" scroll-y>
+      <!-- 基本信息卡片 -->
+      <view class="info-card">
+        <view class="card-title">基本信息</view>
+        <view class="info-grid">
+          <view class="info-item">
+            <text class="info-label">负责人</text>
+            <text class="info-value">{{labInfo.manager || '暂无'}}</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">联系电话</text>
+            <text class="info-value">{{labInfo.phone || '暂无'}}</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">容纳人数</text>
+            <text class="info-value">{{labInfo.capacity || 0}} 人</text>
+          </view>
+          <view class="info-item">
+            <text class="info-label">设备数量</text>
+            <text class="info-value">{{labInfo.deviceCount || 0}} 台</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 实验室介绍 -->
+      <view class="info-card">
+        <view class="card-title">实验室介绍</view>
+        <text class="lab-intro">{{labInfo.description || '暂无介绍'}}</text>
+      </view>
+
+      <!-- 开放时间 -->
+      <view class="info-card">
+        <view class="card-title">开放时间</view>
+        <view class="time-list">
+          <view class="time-item" wx:for="{{labInfo.openTimeList}}" wx:key="index">
+            <text class="time-day">{{item.day}}</text>
+            <text class="time-range">{{item.timeRange}}</text>
+          </view>
+          <view wx:if="{{!labInfo.openTimeList || labInfo.openTimeList.length === 0}}" class="empty-tip">
+            暂无开放时间信息
+          </view>
+        </view>
+      </view>
+
+      <!-- 设备列表 -->
+      <view class="info-card">
+        <view class="card-title">
+          <text>设备列表</text>
+          <text class="device-count">共 {{deviceList.length}} 台</text>
+        </view>
+        
+        <!-- 设备为空 -->
+        <view wx:if="{{deviceList.length === 0}}" class="empty-tip">
+          暂无设备信息
+        </view>
+        
+        <!-- 设备列表 -->
+        <view wx:else class="device-list">
+          <view class="device-item" wx:for="{{deviceList}}" wx:key="id">
+            <view class="device-icon-wrap">
+              <image 
+                wx:if="{{item.iconUrl}}"
+                class="device-icon" 
+                src="{{item.iconUrl}}" 
+                mode="aspectFill"
+              />
+              <view wx:else class="device-icon-placeholder">
+                <text class="placeholder-text">🔬</text>
+              </view>
+            </view>
+            <view class="device-info">
+              <text class="device-name">{{item.name}}</text>
+              <text class="device-model">型号: {{item.model || '-'}}</text>
+              <view class="device-tags">
+                <text class="device-tag {{item.status === 1 ? 'normal' : 'repair'}}">
+                  {{item.status === 1 ? '正常' : '维修中'}}
+                </text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <!-- 底部占位 -->
+      <view class="bottom-space"></view>
+    </scroll-view>
+
+    <!-- 底部操作栏 -->
+    <view class="bottom-bar">
+      <button class="action-btn primary" bindtap="onBookLab">预约实验室</button>
+    </view>
+  </block>
+</view>

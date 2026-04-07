@@ -1,0 +1,39 @@
+<scroll-view class="container" scroll-y refresher-enabled bindrefresherrefresh="onRefresh" refresher-triggered="{{refreshing}}">
+  <!-- 顶部栏 -->
+  <view class="top-bar">
+    <text class="top-title">⭐ 评价管理</text>
+    <text class="count-text">共 {{list.length}} 条评价</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-wrap" wx:if="{{loading && list.length === 0}}">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 列表 -->
+  <view class="list-wrap">
+    <view class="feedback-card" wx:for="{{list}}" wx:key="id">
+      <view class="card-header">
+        <view class="user-info">
+          <text class="user-name">{{item.userName}}</text>
+          <text class="feedback-time">{{item.createTimeStr}}</text>
+        </view>
+        <view class="star-rating">
+          <text class="star active" wx:for="{{item.rating || 5}}" wx:for-item="s" wx:key="*this">★</text>
+          <text class="star" wx:for="{{5 - (item.rating || 5)}}" wx:for-item="s" wx:key="*this">☆</text>
+        </view>
+      </view>
+      <view class="lab-tag">
+        <text class="lab-icon">🏫</text>
+        <text class="lab-name">{{item.labName}}</text>
+      </view>
+      <text class="feedback-content">{{item.content}}</text>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-wrap" wx:if="{{!loading && list.length === 0}}">
+    <text class="empty-icon">⭐</text>
+    <text class="empty-text">暂无评价数据</text>
+  </view>
+</scroll-view>

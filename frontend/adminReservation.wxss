@@ -1,0 +1,95 @@
+page { background: #f5f7fa; height: 100vh; }
+.container { height: 100vh; }
+
+.top-bar {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  padding: 28rpx 40rpx;
+}
+.top-title { font-size: 34rpx; font-weight: bold; color: #fff; }
+
+/* 筛选Tab */
+.filter-bar {
+  display: flex; background: #fff; border-bottom: 1rpx solid #eee;
+}
+.filter-item {
+  flex: 1; text-align: center; padding: 24rpx 0;
+  font-size: 26rpx; color: #999;
+}
+.filter-item.active { color: #4facfe; border-bottom: 4rpx solid #4facfe; font-weight: bold; }
+
+.loading-wrap { text-align: center; padding: 80rpx 0; }
+.loading-text { font-size: 26rpx; color: #999; }
+
+.list-wrap { padding: 24rpx 32rpx; }
+
+.res-card {
+  background: #fff; border-radius: 16rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0,0,0,0.06);
+  overflow: hidden;
+}
+.card-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20rpx 28rpx;
+  background: #f9f9f9; border-bottom: 1rpx solid #eee;
+}
+.res-id { font-size: 26rpx; font-weight: bold; color: #333; }
+.status-tag { font-size: 22rpx; padding: 4rpx 16rpx; border-radius: 10rpx; }
+.pending { background: #fff3e0; color: #ff9800; }
+.passed  { background: #e8f5e9; color: #4caf50; }
+.rejected{ background: #ffebee; color: #f44336; }
+.cancelled{ background: #f5f5f5; color: #9e9e9e; }
+
+.card-body { padding: 20rpx 28rpx; }
+.info-row { display: flex; justify-content: space-between; padding: 10rpx 0; border-bottom: 1rpx solid #f5f5f5; }
+.info-row:last-child { border-bottom: none; }
+.info-label { font-size: 24rpx; color: #999; }
+.info-val { font-size: 24rpx; color: #333; }
+
+.card-footer { padding: 16rpx 28rpx; }
+.audit-btn {
+  width: 100%; height: 72rpx;
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  color: #fff; font-size: 26rpx; border-radius: 36rpx; border: none;
+}
+
+.empty-wrap { display: flex; flex-direction: column; align-items: center; padding: 120rpx 0; }
+.empty-icon { font-size: 80rpx; margin-bottom: 20rpx; }
+.empty-text { font-size: 28rpx; color: #999; }
+
+/* 弹窗 */
+.modal-mask {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex; align-items: center; justify-content: center; z-index: 100;
+}
+.modal-box { width: 620rpx; background: #fff; border-radius: 20rpx; padding: 40rpx; }
+.modal-title { font-size: 34rpx; font-weight: bold; color: #333; text-align: center; margin-bottom: 24rpx; }
+
+.audit-info { background: #f5f7fa; border-radius: 10rpx; padding: 20rpx; margin-bottom: 24rpx; }
+.audit-info-text { display: block; font-size: 24rpx; color: #666; line-height: 1.8; }
+
+.status-select { display: flex; gap: 20rpx; margin-bottom: 24rpx; }
+.status-opt {
+  flex: 1; text-align: center; padding: 20rpx;
+  border-radius: 12rpx; font-size: 26rpx; border: 2rpx solid transparent;
+}
+.opt-pass { background: #f0fdf4; color: #4caf50; }
+.opt-pass.active { border-color: #4caf50; }
+.opt-reject { background: #fff5f5; color: #f44336; }
+.opt-reject.active { border-color: #f44336; }
+
+.remark-group { margin-bottom: 24rpx; }
+.remark-label { display: block; font-size: 26rpx; color: #666; margin-bottom: 10rpx; }
+.remark-input {
+  width: 100%; min-height: 100rpx; background: #f5f7fa; border-radius: 10rpx;
+  padding: 16rpx 20rpx; font-size: 26rpx; color: #333; box-sizing: border-box;
+}
+
+.modal-btns { display: flex; gap: 20rpx; }
+.modal-btn-cancel, .modal-btn-confirm {
+  flex: 1; height: 80rpx; border-radius: 40rpx; font-size: 28rpx; border: none;
+}
+.modal-btn-cancel { background: #f5f7fa; color: #666; }
+.modal-btn-confirm { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: #fff; }
+.btn-reject { background: linear-gradient(135deg, #ff5252 0%, #ff1744 100%); }

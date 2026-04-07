@@ -1,0 +1,72 @@
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">💬 留言板</text>
+    <text class="page-subtitle">有问题或建议？欢迎留言</text>
+  </view>
+
+  <!-- 留言输入区 -->
+  <view class="input-section">
+    <textarea 
+      class="content-input"
+      placeholder="请输入您的留言..."
+      value="{{content}}"
+      bindinput="onContentInput"
+      maxlength="500"
+    />
+    <button class="submit-btn {{!content ? 'disabled' : ''}}" bindtap="onSubmit" disabled="{{submitting}}">
+      {{submitting ? '提交中...' : '发布留言'}}
+    </button>
+  </view>
+
+  <!-- 留言列表 -->
+  <view class="message-section">
+    <view class="section-title">📋 留言列表 ({{messageList.length}})</view>
+    
+    <view wx:if="{{loading && messageList.length === 0}}" class="loading-wrap">
+      <text class="loading-text">加载中...</text>
+    </view>
+
+    <view wx:elif="{{messageList.length === 0}}" class="empty-wrap">
+      <text class="empty-icon">💬</text>
+      <text class="empty-text">暂无留言，快来发表第一条吧</text>
+    </view>
+
+    <scroll-view 
+      wx:else
+      class="message-scroll" 
+      scroll-y
+      refresher-enabled="{{true}}"
+      refresher-triggered="{{refreshing}}"
+      bindrefresherrefresh="onRefresh"
+    >
+      <view class="message-list">
+        <view class="message-card" wx:for="{{messageList}}" wx:key="id">
+          <!-- 用户留言 -->
+          <view class="message-header">
+            <view class="user-info">
+              <text class="user-avatar">👤</text>
+              <text class="user-name">用户{{item.userId}}</text>
+            </view>
+            <text class="message-time">{{formatTime(item.createTime)}}</text>
+          </view>
+          <text class="message-content">{{item.content}}</text>
+
+          <!-- 管理员回复 -->
+          <view wx:if="{{item.status === 1 && item.reply}}" class="reply-box">
+            <view class="reply-header">
+              <text class="reply-badge">管理员回复</text>
+              <text class="reply-time">{{formatTime(item.replyTime)}}</text>
+            </view>
+            <text class="reply-content">{{item.reply}}</text>
+          </view>
+
+          <!-- 未回复标记 -->
+          <view wx:elif="{{item.status === 0}}" class="pending-tag">
+            <text>等待回复中...</text>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>

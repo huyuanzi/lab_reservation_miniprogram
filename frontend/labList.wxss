@@ -1,0 +1,420 @@
+/* 实验室列表页面样式 */
+.lab-list-container {
+  min-height: 100vh;
+  background: #f5f7fa;
+}
+
+/* 页面头部 */
+.page-header {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  padding: 40rpx 30rpx 60rpx;
+}
+
+.page-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+/* 搜索栏 */
+.search-bar {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  margin: -30rpx 30rpx 30rpx;
+  padding: 20rpx 30rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.08);
+}
+
+.search-input {
+  flex: 1;
+  height: 60rpx;
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.search-input::placeholder {
+  color: #999999;
+}
+
+.search-btn {
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-icon {
+  font-size: 32rpx;
+}
+
+/* 公告栏 */
+.announcement-bar {
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #fff8e6 0%, #fff3cd 100%);
+  margin: 0 30rpx 20rpx;
+  padding: 16rpx 24rpx;
+  border-radius: 12rpx;
+  border-left: 6rpx solid #ffc107;
+}
+
+.announcement-icon {
+  font-size: 32rpx;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.announcement-content {
+  flex: 1;
+  overflow: hidden;
+}
+
+.announcement-text {
+  display: block;
+  font-size: 26rpx;
+  color: #856404;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.announcement-more {
+  display: flex;
+  align-items: center;
+  font-size: 24rpx;
+  color: #4facfe;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+
+.more-arrow {
+  font-size: 28rpx;
+  margin-left: 4rpx;
+}
+
+/* 智能推荐区域 */
+.recommend-section {
+  margin: 0 30rpx 30rpx;
+}
+
+.recommend-header {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20rpx;
+}
+
+.recommend-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+}
+
+.recommend-subtitle {
+  font-size: 24rpx;
+  color: #999999;
+  margin-top: 8rpx;
+}
+
+.recommend-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.recommend-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 16rpx;
+  padding: 30rpx;
+  position: relative;
+  box-shadow: 0 8rpx 24rpx rgba(102, 126, 234, 0.3);
+}
+
+.recommend-card:active {
+  opacity: 0.9;
+}
+
+.recommend-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.recommend-lab-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.recommend-score {
+  display: flex;
+  align-items: baseline;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+}
+
+.score-value {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+.score-unit {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.8);
+  margin-left: 4rpx;
+}
+
+.recommend-reason {
+  margin-bottom: 16rpx;
+}
+
+.reason-text {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.5;
+}
+
+.recommend-time {
+  display: flex;
+  align-items: center;
+}
+
+.time-icon {
+  font-size: 24rpx;
+  margin-right: 8rpx;
+}
+
+.time-text {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.recommend-arrow {
+  position: absolute;
+  right: 30rpx;
+  bottom: 30rpx;
+  font-size: 40rpx;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* 加载状态 */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 200rpx 0;
+}
+
+.loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 4rpx solid #f3f3f3;
+  border-top: 4rpx solid #4facfe;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.loading-spinner.small {
+  width: 40rpx;
+  height: 40rpx;
+  border-width: 3rpx;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  margin-top: 20rpx;
+  font-size: 28rpx;
+  color: #999999;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 200rpx 0;
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.empty-text {
+  font-size: 32rpx;
+  color: #666666;
+  margin-bottom: 16rpx;
+}
+
+.empty-subtext {
+  font-size: 28rpx;
+  color: #4facfe;
+}
+
+/* 滚动区域 */
+.lab-scroll {
+  height: calc(100vh - 300rpx);
+  padding: 0 30rpx;
+}
+
+/* 实验室列表 */
+.lab-list {
+  padding-bottom: 40rpx;
+}
+
+/* 实验室卡片 */
+.lab-card {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 16rpx;
+  margin-bottom: 24rpx;
+  padding: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+  position: relative;
+}
+
+.lab-card:active {
+  opacity: 0.8;
+}
+
+/* 实验室图片 */
+.lab-image-wrap {
+  position: relative;
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 12rpx;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lab-image {
+  width: 100%;
+  height: 100%;
+}
+
+.lab-image-placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lab-image-placeholder .placeholder-text {
+  font-size: 64rpx;
+}
+
+.lab-status {
+  position: absolute;
+  top: 8rpx;
+  left: 8rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 8rpx;
+  font-size: 20rpx;
+  color: #ffffff;
+}
+
+.lab-status.open {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.lab-status.closed {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* 实验室信息 */
+.lab-info {
+  flex: 1;
+  margin-left: 24rpx;
+  overflow: hidden;
+}
+
+.lab-name {
+  display: block;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 12rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lab-location {
+  display: block;
+  font-size: 26rpx;
+  color: #666666;
+  margin-bottom: 8rpx;
+}
+
+.lab-desc {
+  display: block;
+  font-size: 24rpx;
+  color: #999999;
+  margin-bottom: 16rpx;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 统计数据 */
+.lab-stats {
+  display: flex;
+  gap: 24rpx;
+}
+
+.stat-item {
+  display: flex;
+  align-items: center;
+  font-size: 24rpx;
+  color: #666666;
+}
+
+.stat-icon {
+  margin-right: 6rpx;
+}
+
+/* 箭头 */
+.arrow {
+  font-size: 40rpx;
+  color: #cccccc;
+  margin-left: 16rpx;
+}
+
+/* 加载更多 */
+.load-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30rpx 0;
+}
+
+.load-more-text {
+  margin-left: 16rpx;
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.no-more {
+  text-align: center;
+  padding: 30rpx 0;
+  font-size: 24rpx;
+  color: #cccccc;
+}

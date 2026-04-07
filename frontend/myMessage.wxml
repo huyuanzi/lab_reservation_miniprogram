@@ -1,0 +1,40 @@
+<scroll-view class="container" scroll-y refresher-enabled bindrefresherrefresh="onRefresh" refresher-triggered="{{refreshing}}">
+  <!-- 加载中 -->
+  <view class="loading-wrap" wx:if="{{loading && list.length === 0}}">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 留言列表 -->
+  <view class="list-wrap" wx:if="{{list.length > 0}}">
+    <view class="msg-card" wx:for="{{list}}" wx:key="id">
+      <view class="msg-header">
+        <view class="status-badge status-{{item.status}}">
+          {{item.status === 1 ? '已回复' : '待回复'}}
+        </view>
+        <text class="msg-time">{{item.createTime}}</text>
+        <view class="delete-btn" data-id="{{item.id}}" data-index="{{index}}" bindtap="onDelete">删除</view>
+      </view>
+
+      <text class="msg-content">{{item.content}}</text>
+
+      <!-- 绑定实验室/设备 -->
+      <view class="msg-target" wx:if="{{item.labId}}">
+        <text class="target-label">实验室 ID：{{item.labId}}</text>
+        <text class="target-label" wx:if="{{item.deviceId}}"> · 设备 ID：{{item.deviceId}}</text>
+      </view>
+
+      <!-- 管理员回复 -->
+      <view class="reply-section" wx:if="{{item.reply}}">
+        <view class="reply-label">管理员回复</view>
+        <text class="reply-content">{{item.reply}}</text>
+        <text class="reply-time">{{item.replyTime}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-wrap" wx:if="{{!loading && list.length === 0}}">
+    <text class="empty-icon">💬</text>
+    <text class="empty-text">暂无留言记录</text>
+  </view>
+</scroll-view>

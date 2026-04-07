@@ -1,0 +1,70 @@
+<scroll-view class="container" scroll-y refresher-enabled bindrefresherrefresh="onRefresh" refresher-triggered="{{refreshing}}">
+  <!-- 顶部标题 -->
+  <view class="top-bar">
+    <view class="top-left">
+      <text class="top-title">💬 留言板</text>
+      <text class="top-sub" wx:if="{{labName}}">{{labName}}</text>
+    </view>
+    <view class="my-msg-btn" bindtap="onGoMyMessage">我的留言</view>
+  </view>
+
+  <!-- 留言输入框 -->
+  <view class="input-card">
+    <view class="input-label">发表留言</view>
+    <textarea
+      class="msg-textarea"
+      placeholder="请输入您的建议或看法..."
+      bindinput="onContentInput"
+      value="{{content}}"
+      maxlength="500"
+      auto-height
+    />
+    <view class="input-footer">
+      <text class="char-count">{{content.length}}/500</text>
+      <button
+        class="btn-submit {{submitting ? 'btn-disabled' : ''}}"
+        bindtap="onSubmit"
+        disabled="{{submitting}}"
+      >
+        {{submitting ? '提交中...' : '发布留言'}}
+      </button>
+    </view>
+  </view>
+
+  <!-- 留言列表 -->
+  <view class="list-section">
+    <view class="section-title">全部留言 ({{messageList.length}})</view>
+
+    <view class="loading-wrap" wx:if="{{loading}}">
+      <text class="loading-text">加载中...</text>
+    </view>
+
+    <view wx:elif="{{messageList.length > 0}}">
+      <view class="msg-card" wx:for="{{messageList}}" wx:key="id">
+        <view class="msg-header">
+          <view class="msg-avatar">用</view>
+          <view class="msg-meta">
+            <text class="msg-user">用户{{item.userId}}</text>
+            <text class="msg-time">{{item.createTime}}</text>
+          </view>
+          <view class="msg-status status-{{item.status}}">
+            {{item.status === 1 ? '已回复' : '待回复'}}
+          </view>
+        </view>
+        <text class="msg-content">{{item.content}}</text>
+
+        <!-- 管理员回复 -->
+        <view class="reply-section" wx:if="{{item.reply}}">
+          <view class="reply-label">管理员回复：</view>
+          <text class="reply-content">{{item.reply}}</text>
+          <text class="reply-time">{{item.replyTime}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-wrap" wx:elif="{{!loading}}">
+      <text class="empty-icon">💬</text>
+      <text class="empty-text">暂无留言，来发表第一条吧</text>
+    </view>
+  </view>
+</scroll-view>

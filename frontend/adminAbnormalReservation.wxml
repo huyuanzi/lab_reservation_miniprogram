@@ -1,0 +1,99 @@
+<scroll-view class="container" scroll-y refresher-enabled bindrefresherrefresh="onRefresh" refresher-triggered="{{refreshing}}">
+  <!-- 顶部说明 -->
+  <view class="header-section">
+    <text class="header-title">⚠️ 异常预约审核</text>
+    <text class="header-desc">以下预约违反自动审核规则，需要人工复核</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-wrap" wx:if="{{loading && reservationList.length === 0}}">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 预约列表 -->
+  <view class="reservation-list">
+    <view class="reservation-card" wx:for="{{reservationList}}" wx:key="id">
+      <view class="card-header">
+        <text class="lab-name">{{item.labName}}</text>
+        <view class="status-badge abnormal">异常</view>
+      </view>
+      
+      <view class="time-info">
+        <view class="time-item">
+          <text class="time-label">开始时间：</text>
+          <text class="time-value">{{item.startTime}}</text>
+        </view>
+        <view class="time-item">
+          <text class="time-label">结束时间：</text>
+          <text class="time-value">{{item.endTime}}</text>
+        </view>
+      </view>
+      
+      <!-- 违规原因 -->
+      <view class="violation-box">
+        <text class="violation-title">⚠️ 违规原因</text>
+        <text class="violation-content">{{item.remark || '违反系统审核规则'}}</text>
+      </view>
+      
+      <view class="meta-info">
+        <text class="meta-item">预约人ID：{{item.userId}}</text>
+        <text class="meta-item">提交时间：{{item.createTime}}</text>
+      </view>
+      
+      <!-- 操作按钮 -->
+      <view class="action-btns">
+        <view class="btn-reject" data-id="{{item.id}}" data-action="reject" bindtap="onAudit">
+          <text class="btn-icon">✕</text>
+          <text>拒绝</text>
+        </view>
+        <view class="btn-pass" data-id="{{item.id}}" data-action="pass" bindtap="onAudit">
+          <text class="btn-icon">✓</text>
+          <text>通过</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-wrap" wx:if="{{!loading && reservationList.length === 0}}">
+    <text class="empty-icon">✅</text>
+    <text class="empty-title">暂无异常预约</text>
+    <text class="empty-desc">所有预约都已正常处理</text>
+  </view>
+</scroll-view>
+
+<!-- 审核弹窗 -->
+<view class="modal-mask" wx:if="{{showAuditModal}}" bindtap="onCloseModal">
+  <view class="modal-box" catchtap="prevent">
+    <view class="modal-title">
+      {{auditAction === 'pass' ? '确认通过' : '确认拒绝'}}
+    </view>
+    
+    <view class="modal-content">
+      <text class="modal-desc">
+        {{auditAction === 'pass' ? '确定要通过该预约申请吗？' : '确定要拒绝该预约申请吗？'}}
+      </text>
+      
+      <view class="remark-box">
+        <text class="remark-label">审核备注（可选）</text>
+        <textarea 
+          class="remark-input" 
+          placeholder="{{auditAction === 'pass' ? '请输入通过原因（可选）' : '请输入拒绝原因'}}"
+          bindinput="onRemarkInput"
+          value="{{auditRemark}}"
+        />
+      </view>
+    </view>
+    
+    <view class="modal-btns">
+      <button class="btn-cancel" bindtap="onCloseModal">取消</button>
+      <button 
+        class="btn-confirm {{auditAction}}" 
+        bindtap="onSubmitAudit"
+        disabled="{{submitting}}"
+      >
+        {{submitting ? '提交中...' : (auditAction === 'pass' ? '确认通过' : '确认拒绝')}}
+      </button>
+    </view>
+  </view>
+</view>

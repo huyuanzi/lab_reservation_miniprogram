@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/lab_reservation?useSSL=false&serverTimezone=UTC
+    username: root
+    password: 123456
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+server:
+  port: 8080
+  servlet:
+    session:
+      cookie:
+        # 允许跨域携带 Cookie（小程序需要）
+        same-site: none
+        # 仅 HTTPS 环境下设置为 true
+        secure: false
+        # Cookie 路径
+        path: /
+        # Cookie 名称
+        name: JSESSIONID
+        # HTTP-Only（防止 XSS）
+        http-only: true

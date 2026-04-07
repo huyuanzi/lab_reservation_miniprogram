@@ -1,0 +1,83 @@
+<scroll-view class="container" scroll-y refresher-enabled bindrefresherrefresh="onRefresh" refresher-triggered="{{refreshing}}">
+  <!-- 顶部栏 -->
+  <view class="top-bar">
+    <text class="top-title">💬 留言管理</text>
+    <text class="count-text">共 {{list.length}} 条</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-wrap" wx:if="{{loading && list.length === 0}}">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 列表 -->
+  <view class="list-wrap">
+    <view class="message-card" wx:for="{{list}}" wx:key="id">
+      <!-- 留言头部 -->
+      <view class="card-header">
+        <view class="user-info">
+          <text class="user-avatar">👤</text>
+          <text class="user-name">用户{{item.userId}}</text>
+        </view>
+        <view class="status-tag {{item.status === 0 ? 'pending' : 'replied'}}">
+          {{item.status === 0 ? '待回复' : '已回复'}}
+        </view>
+      </view>
+
+      <!-- 留言时间 -->
+      <text class="message-time">{{formatTime(item.createTime)}}</text>
+
+      <!-- 留言内容 -->
+      <text class="message-content">{{item.content}}</text>
+
+      <!-- 管理员回复 -->
+      <view wx:if="{{item.status === 1 && item.reply}}" class="reply-box">
+        <view class="reply-header">
+          <text class="reply-badge">管理员回复</text>
+          <text class="reply-time">{{formatTime(item.replyTime)}}</text>
+        </view>
+        <text class="reply-content">{{item.reply}}</text>
+      </view>
+
+      <!-- 操作按钮 -->
+      <view class="card-actions">
+        <view 
+          wx:if="{{item.status === 0}}" 
+          class="action-btn reply-btn" 
+          data-id="{{item.id}}"
+          bindtap="onReply"
+        >回复</view>
+        <view 
+          wx:if="{{role === 2}}" 
+          class="action-btn del-btn" 
+          data-id="{{item.id}}"
+          bindtap="onDelete"
+        >删除</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-wrap" wx:if="{{!loading && list.length === 0}}">
+    <text class="empty-icon">💬</text>
+    <text class="empty-text">暂无留言</text>
+  </view>
+</scroll-view>
+
+<!-- 回复弹窗 -->
+<view class="modal-mask" wx:if="{{showReplyModal}}" bindtap="onCloseReplyModal">
+  <view class="modal-box" catchtap="prevent">
+    <view class="modal-title">回复留言</view>
+    <textarea 
+      class="reply-input"
+      placeholder="请输入回复内容..."
+      value="{{replyContent}}"
+      bindinput="onReplyInput"
+      maxlength="500"
+    />
+    <view class="modal-btns">
+      <button class="modal-btn-cancel" bindtap="onCloseReplyModal">取消</button>
+      <button class="modal-btn-confirm" bindtap="onSubmitReply">提交回复</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,72 @@
+<view class="login-container">
+  <view class="login-header">
+    <text class="login-title">用户登录</text>
+    <text class="login-subtitle">欢迎回来，请登录您的账号</text>
+  </view>
+
+  <view class="login-form">
+    <!-- 用户名输入 -->
+    <view class="form-item">
+      <text class="form-label">用户名</text>
+      <input 
+        class="form-input" 
+        type="text" 
+        placeholder="请输入用户名" 
+        value="{{username}}"
+        bindinput="onUsernameInput"
+      />
+    </view>
+
+    <!-- 密码输入 -->
+    <view class="form-item">
+      <text class="form-label">密码</text>
+      <input 
+        class="form-input" 
+        type="password" 
+        placeholder="请输入密码" 
+        value="{{password}}"
+        bindinput="onPasswordInput"
+      />
+    </view>
+
+    <!-- 验证码输入 -->
+    <view class="form-item">
+      <text class="form-label">验证码</text>
+      <view class="captcha-row">
+        <input 
+          class="form-input captcha-input" 
+          type="text" 
+          placeholder="请输入验证码" 
+          value="{{captcha}}"
+          bindinput="onCaptchaInput"
+          maxlength="4"
+        />
+        <view class="captcha-box" bindtap="refreshCaptcha">
+          <image 
+            wx:if="{{captchaUrl}}" 
+            class="captcha-image" 
+            src="{{captchaUrl}}" 
+            mode="aspectFit"
+          />
+          <view wx:else class="captcha-text">{{captchaText}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 登录按钮 -->
+    <button 
+      class="login-btn {{loading ? 'loading' : ''}}" 
+      type="primary" 
+      bindtap="onLogin"
+      disabled="{{loading}}"
+    >
+      {{loading ? '登录中...' : '登 录'}}
+    </button>
+
+    <!-- 其他选项 -->
+    <view class="login-options">
+      <text class="option-text" bindtap="onForgotPassword">忘记密码?</text>
+      <text class="option-text" bindtap="onRegister">注册账号</text>
+    </view>
+  </view>
+</view>

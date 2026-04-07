@@ -1,0 +1,63 @@
+<view class="reminder-container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <text class="page-title">我的通知</text>
+    <view class="header-actions" bindtap="onMarkAllRead" wx:if="{{unreadCount > 0}}">
+      <text class="action-text">全部已读</text>
+    </view>
+  </view>
+
+  <!-- 未读数量提示 -->
+  <view class="unread-tip" wx:if="{{unreadCount > 0}}">
+    <text class="tip-icon">🔔</text>
+    <text class="tip-text">您有 {{unreadCount}} 条未读通知</text>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading-state">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:elif="{{list.length === 0 && !loading}}" class="empty-state">
+    <text class="empty-icon">📭</text>
+    <text class="empty-text">暂无通知</text>
+  </view>
+
+  <!-- 通知列表 -->
+  <scroll-view 
+    wx:else
+    class="reminder-scroll" 
+    scroll-y
+    refresher-enabled="{{true}}"
+    refresher-triggered="{{refreshing}}"
+    bindrefresherrefresh="onRefresh"
+  >
+    <view class="reminder-list">
+      <view 
+        class="reminder-item {{item.isRead === 0 ? 'unread' : 'read'}}"
+        wx:for="{{list}}" 
+        wx:key="id"
+        bindtap="onMarkRead"
+        data-id="{{item.id}}"
+        data-index="{{index}}"
+      >
+        <!-- 通知类型图标 -->
+        <view class="reminder-icon {{item.type}}">
+          <text>{{item.type === 'fault' ? '⚠️' : '🔔'}}</text>
+        </view>
+
+        <!-- 通知内容 -->
+        <view class="reminder-content">
+          <view class="reminder-header">
+            <text class="reminder-title">{{item.title}}</text>
+            <view class="unread-dot" wx:if="{{item.isRead === 0}}"></view>
+          </view>
+          <text class="reminder-text">{{item.content}}</text>
+          <text class="reminder-time">{{formatTime(item.createTime)}}</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+</view>

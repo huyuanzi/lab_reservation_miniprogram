@@ -1,0 +1,184 @@
+.container {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #4facfe 0%, #00f2fe 100%);
+  padding-bottom: 30rpx;
+}
+
+.header {
+  padding: 60rpx 30rpx 40rpx;
+  text-align: center;
+}
+
+.role-badge {
+  display: inline-block;
+  background: rgba(255,255,255,0.3);
+  color: #fff;
+  padding: 8rpx 24rpx;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.welcome {
+  display: block;
+  color: #fff;
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+/* 统计卡片 */
+.stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.stat-card {
+  width: calc(50% - 20rpx);
+  margin: 10rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx 20rpx;
+  text-align: center;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.08);
+}
+
+.stat-card.highlight {
+  background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+}
+
+.stat-card.highlight .stat-num,
+.stat-card.highlight .stat-label {
+  color: #fff;
+}
+
+.stat-num {
+  display: block;
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.stat-label {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 8rpx;
+}
+
+/* 功能菜单 */
+.menu-section {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0;
+}
+
+.section-title {
+  font-size: 28rpx;
+  color: #fff;
+  margin-left: 30rpx;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.menu-list {
+  background: #fff;
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.08);
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.menu-item:last-child {
+  border-bottom: none;
+}
+
+.menu-icon {
+  font-size: 44rpx;
+  margin-right: 24rpx;
+}
+
+.menu-info {
+  flex: 1;
+}
+
+.menu-title {
+  display: block;
+  font-size: 30rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.menu-desc {
+  display: block;
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 6rpx;
+}
+
+.menu-arrow {
+  font-size: 36rpx;
+  color: #ccc;
+}
+
+/* 快捷入口 */
+.quick-section {
+  padding: 30rpx 20rpx 0;
+}
+
+.quick-card {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.08);
+  border-left: 8rpx solid #ff6b6b;
+}
+
+.quick-icon {
+  font-size: 48rpx;
+  margin-right: 24rpx;
+}
+
+.quick-info {
+  flex: 1;
+}
+
+.quick-title {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.quick-desc {
+  display: block;
+  font-size: 24rpx;
+  color: #ff6b6b;
+  margin-top: 6rpx;
+}
+
+/* 退出登录 */
+.logout-section {
+  padding: 40rpx 20rpx 60rpx;
+}
+
+.logout-btn {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font-size: 30rpx;
+  border-radius: 44rpx;
+  border: 2rpx solid rgba(255, 255, 255, 0.6);
+  letter-spacing: 4rpx;
+}

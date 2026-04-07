@@ -1,0 +1,68 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/register/register",
+    "pages/labList/labList",
+    "pages/labDetail/labDetail",
+    "pages/bookLab/bookLab",
+    "pages/myBooking/myBooking",
+    "pages/scan/scan",
+    "pages/review/review",
+    "pages/reviewList/reviewList",
+    "pages/profile/profile",
+    "pages/announcement/announcement",
+    "pages/announcementDetail/announcementDetail",
+    "pages/messageBoard/messageBoard",
+    "pages/myMessage/myMessage",
+    "pages/publicMessage/publicMessage",
+    "pages/myReminder/myReminder",
+    "pages/smartReserve/smartReserve",
+    "pages/adminIndex/adminIndex",
+    "pages/adminLab/adminLab",
+    "pages/adminReservation/adminReservation",
+    "pages/adminUser/adminUser",
+    "pages/adminAnnouncement/adminAnnouncement",
+    "pages/adminMessage/adminMessage",
+    "pages/adminFeedback/adminFeedback",
+    "pages/adminStatistics/adminStatistics",
+    "pages/adminAuditRule/adminAuditRule",
+    "pages/adminAbnormalReservation/adminAbnormalReservation",
+    "pages/index/index",
+    "pages/logs/logs"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "实验室预约系统",
+    "navigationBarBackgroundColor": "#4facfe"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#4facfe",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/labList/labList",
+        "text": "首页",
+        "iconPath": "assets/icons/home.png",
+        "selectedIconPath": "assets/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/myBooking/myBooking",
+        "text": "我的预约",
+        "iconPath": "assets/icons/booking.png",
+        "selectedIconPath": "assets/icons/booking-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "用户中心",
+        "iconPath": "assets/icons/user.png",
+        "selectedIconPath": "assets/icons/user-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

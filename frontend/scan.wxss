@@ -1,0 +1,186 @@
+/* 扫码页面样式 */
+.scan-container {
+  min-height: 100vh;
+  background: #f5f7fa;
+  padding-bottom: 40rpx;
+}
+
+/* 页面头部 */
+.page-header {
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  padding: 60rpx 30rpx;
+  text-align: center;
+}
+
+.page-title {
+  display: block;
+  font-size: 44rpx;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 16rpx;
+}
+
+.page-subtitle {
+  display: block;
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* 扫码区域 */
+.scan-section {
+  padding: 60rpx 30rpx;
+  display: flex;
+  justify-content: center;
+}
+
+.scan-box {
+  width: 300rpx;
+  height: 300rpx;
+  background: #ffffff;
+  border-radius: 24rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8rpx 32rpx rgba(0, 0, 0, 0.1);
+  border: 4rpx dashed #4facfe;
+}
+
+.scan-box:active {
+  opacity: 0.8;
+}
+
+.scan-icon {
+  font-size: 80rpx;
+  margin-bottom: 20rpx;
+}
+
+.scan-text {
+  font-size: 32rpx;
+  color: #4facfe;
+  font-weight: 500;
+}
+
+/* 结果区域 */
+.result-section {
+  padding: 0 30rpx 40rpx;
+}
+
+.result-card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 40rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.result-label {
+  display: block;
+  font-size: 28rpx;
+  color: #999999;
+  margin-bottom: 16rpx;
+}
+
+.result-content {
+  display: block;
+  font-size: 32rpx;
+  color: #333333;
+  font-weight: 500;
+  word-break: break-all;
+  padding: 20rpx;
+  background: #f5f7fa;
+  border-radius: 12rpx;
+  margin-bottom: 30rpx;
+}
+
+/* 解析信息 */
+.parsed-info {
+  background: #e6f7ff;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  margin-bottom: 30rpx;
+}
+
+.info-row {
+  display: flex;
+  margin-bottom: 16rpx;
+}
+
+.info-row:last-child {
+  margin-bottom: 0;
+}
+
+.info-label {
+  font-size: 28rpx;
+  color: #666666;
+  width: 160rpx;
+  flex-shrink: 0;
+}
+
+.info-value {
+  font-size: 28rpx;
+  color: #333333;
+  font-weight: 500;
+}
+
+/* 确认按钮 */
+.confirm-btn {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  color: #ffffff;
+  font-size: 32rpx;
+  font-weight: 500;
+  border-radius: 44rpx;
+  border: none;
+}
+
+.confirm-btn::after {
+  border: none;
+}
+
+/* 二维码区域 */
+.qrcode-section {
+  padding: 0 30rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333333;
+  margin-bottom: 24rpx;
+}
+
+.qrcode-card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 60rpx;
+  text-align: center;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.qrcode-label {
+  display: block;
+  font-size: 28rpx;
+  color: #999999;
+  margin-bottom: 20rpx;
+}
+
+.qrcode-value {
+  display: block;
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333333;
+  font-family: monospace;
+  padding: 30rpx;
+  background: #f5f7fa;
+  border-radius: 12rpx;
+  margin-bottom: 20rpx;
+  word-break: break-all;
+}
+
+.qrcode-tip {
+  display: block;
+  font-size: 24rpx;
+  color: #999999;
+}

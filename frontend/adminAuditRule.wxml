@@ -1,0 +1,127 @@
+<scroll-view class="container" scroll-y refresher-enabled bindrefresherrefresh="onRefresh" refresher-triggered="{{refreshing}}">
+  <!-- 顶部栏 -->
+  <view class="top-bar">
+    <text class="top-title">⚙️ 审核规则管理</text>
+    <view class="add-btn" bindtap="onAdd">+ 新增规则</view>
+  </view>
+
+  <!-- 说明卡片 -->
+  <view class="info-card">
+    <text class="info-title">💡 功能说明</text>
+    <text class="info-text">系统会根据配置的规则自动审核预约申请。符合所有规则的预约将自动通过，违反任意规则的预约将标记为异常，需要人工审核。</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-wrap" wx:if="{{loading && ruleList.length === 0}}">
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 规则列表 -->
+  <view class="rule-list">
+    <view class="rule-card {{item.status === 0 ? 'disabled' : ''}}" wx:for="{{ruleList}}" wx:key="id">
+      <view class="card-header">
+        <view class="rule-title-wrap">
+          <text class="rule-name">{{item.name}}</text>
+          <view class="rule-type-tag">{{item.ruleType === 'DURATION' ? '时长限制' : item.ruleType === 'DAILY_COUNT' ? '次数限制' : item.ruleType === 'TIME_RANGE' ? '时间范围' : '冲突检测'}}</view>
+        </view>
+        <view class="status-badge {{item.status === 1 ? 'active' : 'inactive'}}">
+          {{item.status === 1 ? '启用' : '禁用'}}
+        </view>
+      </view>
+      
+      <text class="rule-desc" wx:if="{{item.description}}">{{item.description}}</text>
+      
+      <view class="config-box">
+        <text class="config-label">规则配置：</text>
+        <text class="config-value">{{item.ruleConfig}}</text>
+      </view>
+      
+      <view class="rule-meta">
+        <text class="meta-item">优先级：{{item.priority}}</text>
+        <text class="meta-item">更新时间：{{item.updateTime}}</text>
+      </view>
+      
+      <view class="card-actions">
+        <view class="action-btn toggle-btn" data-id="{{item.id}}" bindtap="onToggleStatus">
+          {{item.status === 1 ? '禁用' : '启用'}}
+        </view>
+        <view class="action-btn edit-btn" data-item="{{item}}" bindtap="onEdit">编辑</view>
+        <view class="action-btn del-btn" data-id="{{item.id}}" data-name="{{item.name}}" bindtap="onDelete">删除</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-wrap" wx:if="{{!loading && ruleList.length === 0}}">
+    <text class="empty-icon">⚙️</text>
+    <text class="empty-text">暂无审核规则，点击右上角新增</text>
+  </view>
+</scroll-view>
+
+<!-- 新增/编辑弹窗 -->
+<view class="modal-mask" wx:if="{{showModal}}" bindtap="onCloseModal">
+  <view class="modal-box" catchtap="prevent">
+    <view class="modal-title">{{isEdit ? '编辑规则' : '新增规则'}}</view>
+
+    <view class="modal-form">
+      <view class="field-group">
+        <text class="field-label">规则名称 *</text>
+        <input class="field-input" placeholder="如：单次预约时长限制" bindinput="onNameInput" value="{{form.name}}" />
+      </view>
+      
+      <view class="field-group">
+        <text class="field-label">规则类型 *</text>
+        <picker bindchange="onRuleTypeChange" value="{{ruleTypeIndex}}" range="{{ruleTypes}}" range-key="label">
+          <view class="picker-value">
+            {{ruleTypeLabel}}
+            <text class="picker-arrow">▼</text>
+          </view>
+        </picker>
+      </view>
+      
+      <view class="field-group">
+        <text class="field-label">规则描述</text>
+        <input class="field-input" placeholder="规则的详细说明" bindinput="onDescInput" value="{{form.description}}" />
+      </view>
+      
+      <view class="field-group">
+        <text class="field-label">规则配置 (JSON) *</text>
+        <textarea class="field-textarea config-textarea" placeholder='{"maxHours": 2}' bindinput="onConfigInput" value="{{form.ruleConfig}}" />
+        <text class="field-tip">根据规则类型填写对应的JSON配置</text>
+      </view>
+      
+      <view class="field-group">
+        <text class="field-label">优先级</text>
+        <input class="field-input" placeholder="数字越小优先级越高" type="number" bindinput="onPriorityInput" value="{{form.priority}}" />
+      </view>
+      
+      <!-- 配置说明 -->
+      <view class="config-help">
+        <text class="help-title">📋 配置示例：</text>
+        <view class="help-item">
+          <text class="help-type">时长限制：</text>
+          <text class="help-code">{"maxHours": 2}</text>
+        </view>
+        <view class="help-item">
+          <text class="help-type">次数限制：</text>
+          <text class="help-code">{"maxCount": 3}</text>
+        </view>
+        <view class="help-item">
+          <text class="help-type">时间范围：</text>
+          <text class="help-code">{"startTime": "08:00", "endTime": "22:00"}</text>
+        </view>
+        <view class="help-item">
+          <text class="help-type">冲突检测：</text>
+          <text class="help-code">{}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="modal-btns">
+      <button class="modal-btn-cancel" bindtap="onCloseModal">取消</button>
+      <button class="modal-btn-confirm" bindtap="onSubmit" disabled="{{submitting}}">
+        {{submitting ? '提交中...' : (isEdit ? '保存修改' : '立即创建')}}
+      </button>
+    </view>
+  </view>
+</view>
